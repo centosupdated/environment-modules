@@ -2,7 +2,7 @@
 %global vimdatadir %{_datadir}/vim/vimfiles
 
 Name:           environment-modules
-Version:        4.5.1
+Version:        4.5.2
 Release:        1%{?dist}
 Summary:        Provides dynamic modification of a user's environment
 
@@ -10,6 +10,7 @@ Group:          System Environment/Base
 License:        GPLv2+
 URL:            http://modules.sourceforge.net/
 Source0:        http://downloads.sourceforge.net/modules/modules-%{version}.tar.bz2
+Patch0001:      environment-modules-configure.patch
 
 BuildRequires:  tcl-devel, libX11-devel
 BuildRequires:  dejagnu, sed, procps, hostname, man, less
@@ -57,6 +58,7 @@ This package provides Environment Modules compatibility version (3.2).
 
 %prep
 %setup -q -n modules-%{version}
+%patch0001 -p1
 
 
 %build
@@ -189,6 +191,9 @@ fi
 
 
 %changelog
+* Tue Aug 18 2020 Jan Synáček <jsynacek@redhat.com> - 4.5.2-1
+- Update to 4.5.2 (#1860674)
+
 * Mon Jul 13 2020 Jan Synáček <jsynacek@redhat.com> - 4.5.1-1
 - Update to 4.5.1 (#1642837)
 
