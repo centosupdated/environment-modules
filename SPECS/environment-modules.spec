@@ -2,7 +2,7 @@
 %global vimdatadir %{_datadir}/vim/vimfiles
 
 Name:           environment-modules
-Version:        5.0.0
+Version:        5.0.1
 Release:        1%{?dist}
 Summary:        Provides dynamic modification of a user's environment
 
@@ -160,6 +160,9 @@ fi
 %{vimdatadir}/syntax/modulefile.vim
 
 %changelog
+* Mon Dec  6 2021 Lukáš Zaoral <lzaoral@redhat.com> - 5.0.1-1
+- Update to 5.0.1 (#2004402)
+
 * Wed Sep 15 2021 Lukáš Zaoral <lzaoral@redhat.com> - 5.0.0-1
 - Update to 5.0.0 (#2004402)
   + Based on spec by Xavier Delaruelle in Fedora Rawhide. Thanks a lot!
