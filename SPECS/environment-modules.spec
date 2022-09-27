@@ -3,7 +3,7 @@
 
 Name:           environment-modules
 Version:        4.5.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Provides dynamic modification of a user's environment
 
 Group:          System Environment/Base
@@ -11,6 +11,7 @@ License:        GPLv2+
 URL:            http://modules.sourceforge.net/
 Source0:        http://downloads.sourceforge.net/modules/modules-%{version}.tar.bz2
 Patch0001:      environment-modules-configure.patch
+Patch0002:      environment-modules-moulespath-initrc.patch
 
 BuildRequires:  tcl-devel, libX11-devel
 BuildRequires:  dejagnu, sed, procps, hostname, man, less
@@ -57,8 +58,7 @@ This package provides Environment Modules compatibility version (3.2).
 
 
 %prep
-%setup -q -n modules-%{version}
-%patch0001 -p1
+%autosetup -n modules-%{version}
 
 
 %build
@@ -191,6 +191,9 @@ fi
 
 
 %changelog
+* Tue Jun 07 2022 Lukáš Zaoral <lzaoral@redhat.com> - 4.5.2-2
+- Evaluate both modulespath and initrc during initialization (#1894870)
+
 * Tue Aug 18 2020 Jan Synáček <jsynacek@redhat.com> - 4.5.2-1
 - Update to 4.5.2 (#1860674)
 
