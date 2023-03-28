@@ -3,7 +3,7 @@
 
 Name:           environment-modules
 Version:        4.5.2
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Provides dynamic modification of a user's environment
 
 Group:          System Environment/Base
@@ -12,6 +12,7 @@ URL:            http://modules.sourceforge.net/
 Source0:        http://downloads.sourceforge.net/modules/modules-%{version}.tar.bz2
 Patch0001:      environment-modules-configure.patch
 Patch0002:      environment-modules-moulespath-initrc.patch
+Patch0003:      environment-modules-profilesh-misdetects-login-shell.patch
 
 BuildRequires:  tcl-devel, libX11-devel
 BuildRequires:  dejagnu, sed, procps, hostname, man, less
@@ -58,7 +59,7 @@ This package provides Environment Modules compatibility version (3.2).
 
 
 %prep
-%autosetup -n modules-%{version}
+%autosetup -p1 -n modules-%{version}
 
 
 %build
@@ -191,6 +192,9 @@ fi
 
 
 %changelog
+* Wed Sep 21 2022 Lukáš Zaoral <lzaoral@redhat.com> - 4.5.2-3
+- Fix profile.sh login shell misdetection (#1815047)
+
 * Tue Jun 07 2022 Lukáš Zaoral <lzaoral@redhat.com> - 4.5.2-2
 - Evaluate both modulespath and initrc during initialization (#1894870)
 
